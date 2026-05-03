@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Overlay</title>
+  <meta name="viewport" content="width=1920, initial-scale=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Bebas+Neue&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/overlay.css" />
+</head>
+<body class="overlay-body">
+  <div class="scoreboard" id="scoreboard">
+    <div class="team team--home">
+      <div class="team__crest" id="homeCrest">
+        <span class="crest__initial" id="homeInitial">L</span>
+      </div>
+      <div class="team__name" id="homeName">LOCAL</div>
+      <div class="team__score" id="homeScore">0</div>
+    </div>
+
+    <div class="middle">
+      <div class="competition" id="competition">EN VIVO</div>
+      <div class="clock" id="clock">00'</div>
+      <div class="period" id="period">1T</div>
+    </div>
+
+    <div class="team team--away">
+      <div class="team__score" id="awayScore">0</div>
+      <div class="team__name" id="awayName">VISITA</div>
+      <div class="team__crest" id="awayCrest">
+        <span class="crest__initial" id="awayInitial">V</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="goal-burst" id="goalBurst">
+    <div class="goal-burst__text">¡GOL!</div>
+    <div class="goal-burst__team" id="goalBurstTeam"></div>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/overlay.js"></script>
+</body>
+</html>

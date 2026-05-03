@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Control Scoreboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Bebas+Neue&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/control.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__title">Scoreboard · Control</div>
+    <div class="topbar__actions">
+      <a class="link" href="overlay.html" target="_blank">Abrir overlay ↗</a>
+      <button class="btn btn--ghost" id="btnReset">Reset todo</button>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="team-card" data-side="home" style="--accent: #3b82f6">
+      <header>
+        <input class="team-input" id="homeName" placeholder="Equipo local" />
+        <input class="color-input" type="color" id="homeColor" />
+      </header>
+      <div class="score-row">
+        <button class="score-btn score-btn--minus" data-action="sub" data-side="home">−</button>
+        <div class="score-num" id="homeScore">0</div>
+        <button class="score-btn score-btn--plus" data-action="add" data-side="home">+1 GOL</button>
+      </div>
+      <div class="hint">Tecla: <kbd>Q</kbd> +1 · <kbd>A</kbd> −1</div>
+    </section>
+
+    <section class="middle-card">
+      <div class="competition-row">
+        <label>Competencia</label>
+        <input id="competition" placeholder="EN VIVO" />
+      </div>
+      <div class="period-row">
+        <label>Periodo</label>
+        <div class="period-buttons">
+          <button data-period="1T">1T</button>
+          <button data-period="ET">ET</button>
+          <button data-period="2T">2T</button>
+          <button data-period="FIN">FIN</button>
+        </div>
+      </div>
+      <div class="clock-card">
+        <div class="clock-display" id="clockDisplay">00:00</div>
+        <div class="clock-buttons">
+          <button id="btnClockStart">▶ Iniciar</button>
+          <button id="btnClockPause">⏸ Pausa</button>
+          <button id="btnClockReset">⟲ Reset</button>
+        </div>
+        <div class="clock-set">
+          <button data-set-clock="0">0'</button>
+          <button data-set-clock="45">45'</button>
+          <button data-set-clock="90">90'</button>
+        </div>
+      </div>
+      <button class="btn btn--swap" id="btnSwap">↔ Intercambiar equipos</button>
+    </section>
+
+    <section class="team-card" data-side="away" style="--accent: #ef4444">
+      <header>
+        <input class="team-input" id="awayName" placeholder="Equipo visita" />
+        <input class="color-input" type="color" id="awayColor" />
+      </header>
+      <div class="score-row">
+        <button class="score-btn score-btn--minus" data-action="sub" data-side="away">−</button>
+        <div class="score-num" id="awayScore">0</div>
+        <button class="score-btn score-btn--plus" data-action="add" data-side="away">+1 GOL</button>
+      </div>
+      <div class="hint">Tecla: <kbd>P</kbd> +1 · <kbd>L</kbd> −1</div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Atajos: Q/A local · P/L visita · Espacio reloj · R reset reloj</span>
+  </footer>
+
+  <script src="js/store.js"></script>
+  <script src="js/control.js"></script>
+</body>
+</html>
